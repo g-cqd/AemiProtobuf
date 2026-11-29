@@ -6,7 +6,7 @@ on:
   pull_request:
   merge_group:
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "28 2 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -23,9 +23,10 @@ env:
 jobs:
   ci:
     name: Checks
-    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@367dc7ebc7eb205e19ef85f699a8f090ccc80294 # swift-ci 367dc7e
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
     permissions:
-      contents: write # reusable publish permission; no archives are configured for this library
+      contents: read
+      actions: write # a save prunes the caches it replaces
 
   conformance:
     name: Conformance · Protobuf ${{ vars.PROTOBUF_VERSION || '36.2' }}
@@ -111,14 +112,14 @@ jobs:
         id: toolchain
         run: echo "version=$(cat .swift-version)" >> "$GITHUB_OUTPUT"
       - name: Setup · Install Swift ${{ steps.toolchain.outputs.version }}
-        uses: g-cqd/swift-ci/setup-swift@367dc7ebc7eb205e19ef85f699a8f090ccc80294 # swift-ci 367dc7e
+        uses: g-cqd/swift-ci/setup-swift@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
         with:
           swift-version: ${{ steps.toolchain.outputs.version }}
       - run: Scripts/quality.sh mutation
 
   scan:
     name: Code Scanning
-    uses: g-cqd/swift-ci/.github/workflows/code-scanning.yml@367dc7ebc7eb205e19ef85f699a8f090ccc80294 # swift-ci 367dc7e
+    uses: g-cqd/swift-ci/.github/workflows/code-scanning.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
     permissions:
       contents: read
       security-events: write
