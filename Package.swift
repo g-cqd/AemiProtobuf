@@ -30,18 +30,18 @@ let package = Package(
     ],
     dependencies: [
         .package(
-            url: "https://github.com/Aemi-Studio/aemi.git",
-            revision: "4a09fe9f7d8a0d3d3b0b406456e842eb7064a654"
+            url: "https://github.com/g-cqd/Aemi.git",
+            revision: "3086356640a9d5128a5fb460058c84c8ef1e7530"
         ),
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "32d0bf127de787da81b3d606931556317dff5b1d"),
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "b0a21e0f42ee2490931fa12fd0f8e2c78ed3e127"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "603.0.0" ..< "605.0.0")
     ],
     targets: [
         .target(
             name: "AemiProtobufCore",
             dependencies: [
-                .product(name: "AemiKernel", package: "aemi"),
-                .product(name: "AemiKernels", package: "aemi")
+                .product(name: "AemiKernel", package: "Aemi"),
+                .product(name: "AemiKernels", package: "Aemi")
             ],
             swiftSettings: kernelSettings
         ),
@@ -59,7 +59,7 @@ let package = Package(
             name: "AemiProtobuf",
             dependencies: [
                 "AemiProtobufCore", "AemiProtobufMacros",
-                .product(name: "AemiKernel", package: "aemi")
+                .product(name: "AemiKernel", package: "Aemi")
             ],
             swiftSettings: strictSettings
         ),
@@ -67,7 +67,7 @@ let package = Package(
             name: "AemiProtobufSchema",
             dependencies: [
                 "AemiProtobufCore",
-                .product(name: "AemiKernel", package: "aemi")
+                .product(name: "AemiKernel", package: "Aemi")
             ],
             swiftSettings: strictSettings
         ),
@@ -77,7 +77,7 @@ let package = Package(
                 "AemiProtobufCore",
                 "AemiProtobufSchema",
                 .product(name: "AemiJSONCore", package: "AemiJSON"),
-                .product(name: "AemiKernel", package: "aemi")
+                .product(name: "AemiKernel", package: "Aemi")
             ],
             swiftSettings: strictSettings
         ),
@@ -121,7 +121,7 @@ let package = Package(
         ),
         .testTarget(
             name: "AemiProtobufCoreTests",
-            dependencies: ["AemiProtobufCore", .product(name: "AemiKernel", package: "aemi")],
+            dependencies: ["AemiProtobufCore", .product(name: "AemiKernel", package: "Aemi")],
             resources: [.copy("Resources")],
             swiftSettings: strictSettings
         ),
