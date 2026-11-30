@@ -4,7 +4,7 @@
 #   Scripts/tools.sh install [tool...]   install the named tools, or all that this platform can run
 #   Scripts/tools.sh path <tool>         print the executable (or jar) of an installed tool; exit 2 if it is not installed
 #
-# Tools: mutation (the analyzers, modeler included, and TLC are swift-ci's, from its tool lock)
+# Tools: mutation (the analyzers, fcheck included, and TLC are swift-ci's, from its tool lock)
 # Exit: 0 ok, 2 a tool could not be installed or is not available on this platform.
 set -eu
 

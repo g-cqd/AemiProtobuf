@@ -2,7 +2,7 @@
 #
 # Release archives are pinned by version and SHA-256 per platform and checked before anything runs. Baseline fingerprints move
 # between tool versions, so an unpinned tool would turn a gate red with no change of ours. To upgrade: change the version and the
-# hashes together, and read the findings diff. The analyzers (modeler included) and TLC are swift-ci's: its tool lock pins them.
+# hashes together, and read the findings diff. The analyzers (fcheck included) and TLC are swift-ci's: its tool lock pins them.
 
 # github.com/ericodx/swift-mutation-testing/releases: macOS only.
 MUTATION_VERSION=1.6.3

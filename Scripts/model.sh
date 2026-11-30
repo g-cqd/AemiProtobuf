@@ -7,7 +7,7 @@
 # Lean: `lake build --wfail` in Models/lean, and no `sorry` anywhere: an unfinished proof is a failure, not a warning.
 # TLA+: swift-ci's `tla-models` command (.ci/action.json): every Models/tla/*.cfg with the pinned TLC, each run in a state
 #       directory of its own; a `.buggy.cfg` must be refuted.
-# The modeler concurrency check is in quality (`.ci/swift-ci run quality`), with swift-ci's pinned modeler.
+# The concurrency check (`fcheck check`) is in quality (`.ci/swift-ci run quality`), with swift-ci's pinned fcheck.
 # Exit: 0 all hold, 1 a model or proof failed, 2 a tool is missing.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)

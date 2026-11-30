@@ -1,8 +1,9 @@
 # CI
 
 `action.json` configures the pinned swift-ci graph and local `swift-ci run`
-commands. Quality runs the four static analyzers and modeler (the concurrency
-check, swift-ci's pinned version, on every change) over the prior formatting
+commands. Quality runs the static analyzers (deadwood, dolly, arcleak,
+arcleak-obligations, and fcheck's concurrency check, swift-ci's pinned versions,
+on every change) over the prior formatting
 scope, including Benchmarks and Conformance. The existing root dolly baseline is
 retained.
 
