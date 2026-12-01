@@ -34,12 +34,23 @@ public struct WireWriter {
 
     /// Writes a varint (`uint64`, `uint32`, `bool`, enum).
     public mutating func appendVarint(_ value: UInt64) {
-        // Most tags and lengths take one byte; skip the cross-module kernel call for them.
-        guard value >= 0x80 else {
+        // Most tags and lengths take one byte; write larger varints in one bulk append (zero per-byte CoW checks).
+        if value < 0x80 {
             bytes.append(UInt8(truncatingIfNeeded: value))
             return
         }
-        Varint.append(value, to: &bytes)
+        withUnsafeTemporaryAllocation(of: UInt8.self, capacity: Varint.maxEncodedLength) { buf in
+            guard let base = buf.baseAddress else { return }
+            var v = value
+            var w = 0
+            while v >= 0x80 {
+                unsafe base[w] = UInt8(truncatingIfNeeded: v) | 0x80
+                v >>= 7
+                w &+= 1
+            }
+            unsafe base[w] = UInt8(truncatingIfNeeded: v)
+            unsafe bytes.append(contentsOf: UnsafeBufferPointer(start: base, count: w &+ 1))
+        }
     }
 
     /// Writes an `int32`, sign-extended to 64 bits so a negative value takes ten bytes, as the encoding requires.
@@ -65,8 +76,17 @@ public struct WireWriter {
 
     /// Writes a length-prefixed `string`. A Swift `String` is always well-formed UTF-8, so nothing is validated here.
     public mutating func appendString(_ value: String) {
-        appendVarint(UInt64(value.utf8.count))  // O(1) for a native string
-        bytes.append(contentsOf: value.utf8)
+        let len = value.utf8.count
+        reserve(additional: len &+ 10)
+        appendVarint(UInt64(len))
+        let copied: Bool =
+            value.utf8.withContiguousStorageIfAvailable { buf in
+                unsafe bytes.append(contentsOf: buf)
+                return true
+            } ?? false
+        if !copied {
+            bytes.append(contentsOf: value.utf8)
+        }
     }
 
     /// Writes a length-prefixed `bytes` field.
