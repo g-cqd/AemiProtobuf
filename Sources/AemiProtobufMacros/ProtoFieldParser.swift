@@ -1,3 +1,4 @@
+import AemiMacroSupport
 import SwiftDiagnostics
 import SwiftSyntax
 import SwiftSyntaxMacros
@@ -206,6 +207,8 @@ enum ProtoFieldParser {
     }
 
     static func error(_ node: some SyntaxProtocol, _ text: String, in context: some MacroExpansionContext) {
-        context.diagnose(Diagnostic(node: Syntax(node), message: MacroExpansionErrorMessage(text)))
+        context.diagnose(
+            MacroDiagnostics.make(node, domain: "AemiProtobufMacros", id: "invalid", text, severity: .error)
+        )
     }
 }

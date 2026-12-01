@@ -1,16 +1,15 @@
 /// How protobuf names become Swift names, as swift-protobuf spells them: a package prefixes its top-level types (each
 /// package component in upper camel case, joined by `_`), fields in lower camel case, enumeration values in lower camel case
 /// without the enumeration's own name as a prefix.
+import AemiMacroSupport
+
 enum SwiftNaming {
-    static let keywords: Set<String> = Set(
-        """
-        associatedtype class deinit enum extension fileprivate func import init inout internal let open
-        operator private precedencegroup protocol public rethrows static struct subscript typealias var
-        break case catch continue default defer do else fallthrough for guard if in repeat return throw
-        switch where while Any as await false is nil self Self super throws true try Type Protocol some any
-        """
-        .split(whereSeparator: \.isWhitespace).map(String.init)
-    )
+    /// Swift keywords plus contextual/type-level words protobuf codegen escapes beyond `SwiftSource.keywords`.
+    static let extraKeywords: Set<String> = [
+        "open", "precedencegroup", "await", "Type", "Protocol", "some", "any"
+    ]
+
+    static let keywords: Set<String> = SwiftSource.keywords.union(extraKeywords)
 
     /// Names the generated code or the macro uses in a message, which a field must not take.
     static let reservedMembers: Set<String> = ["unknownFields", "CodingKeys"]
@@ -56,7 +55,9 @@ enum SwiftNaming {
         return escape(camel(name.lowercased(), upper: false))
     }
 
-    static func escape(_ name: String) -> String { keywords.contains(name) ? "`\(name)`" : name }
+    static func escape(_ name: String) -> String {
+        extraKeywords.contains(name) ? "`\(name)`" : SwiftSource.escapedIdentifier(name)
+    }
 
     static func avoidingReserved(_ name: String) -> String { reservedMembers.contains(name) ? name + "_" : name }
 

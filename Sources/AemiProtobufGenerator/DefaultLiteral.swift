@@ -1,3 +1,4 @@
+import AemiMacroSupport
 import AemiProtobufSchema
 
 /// A `[default = …]` as a Swift literal, from the text protoc stores (`FieldDescriptorProto.default_value`).
@@ -29,23 +30,8 @@ enum DefaultLiteral {
 
     /// A Swift string literal holding `text` exactly: protoc stores a string default unescaped.
     private static func stringLiteral(_ text: String) -> String {
-        var result = "\""
-        for scalar in text.unicodeScalars {
-            switch scalar {
-                case "\"": result += "\\\""
-                case "\\": result += "\\\\"
-                case "\n": result += "\\n"
-                case "\r": result += "\\r"
-                case "\t": result += "\\t"
-                default:
-                    if scalar.value < 0x20 || scalar.value == 0x7F {
-                        result += "\\u{" + String(scalar.value, radix: 16) + "}"
-                    } else {
-                        result.unicodeScalars.append(scalar)
-                    }
-            }
-        }
-        return result + "\""
+        // `SwiftSource.stringLiteral` escapes quotes, backslashes, and C0 controls; keep DEL (0x7F) escaped too.
+        SwiftSource.stringLiteral(text).replacing("\u{7F}", with: #"\u{7f}"#)
     }
 
     /// The bytes of a C-escaped `bytes` default (`\001\377`, `\x12`, `\n`, `\\`), as protoc stores it.
