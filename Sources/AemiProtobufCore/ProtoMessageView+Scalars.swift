@@ -1,5 +1,3 @@
-internal import AemiKernels
-
 extension ProtoMessageView {
     public func uint64(_ field: FieldNumber) -> UInt64? { last(field, .varint)?.value }
     public func int64(_ field: FieldNumber) -> Int64? { uint64(field).map { Int64(bitPattern: $0) } }
@@ -24,57 +22,11 @@ extension ProtoMessageView {
     /// - Throws: ``WireError/malformedVarint(at:)`` or ``WireError/truncated(at:)`` for a packed run that is not varints.
     public func varints(_ field: FieldNumber) throws(WireError) -> [UInt64] {
         var values: [UInt64] = []
-        for entry in entries where entry.number == field.rawValue {
-            switch entry.wireType {
-                case .varint: values.append(entry.value)
-                case .lengthDelimited:
-                    try WireReader.withReader(over: bytes, in: entry.payload, depth: depth, limits: limits) {
-                        (run) throws(WireError) in
-                        while !run.isAtEnd { values.append(try run.readVarint()) }
-                    }
-                default: continue
-            }
-        }
-        return values
-    }
-
-    /// Every `uint32` varint of a repeated field, accelerating packed runs via `AemiKernels.decodeVarintsUInt32`
-    /// (Masked VByte NEON/SSE2, 4.05× faster on small 1-byte varints) with scalar fallback for >5-byte encodings.
-    public func uint32Varints(_ field: FieldNumber) throws(WireError) -> [UInt32] {
-        var values: [UInt32] = []
-        for entry in entries where entry.number == field.rawValue {
-            switch entry.wireType {
-                case .varint:
-                    values.append(UInt32(truncatingIfNeeded: entry.value))
-                case .lengthDelimited:
-                    let payload = entry.payload
-                    if payload.count >= 16 {
-                        var scratch = [UInt32](repeating: 0, count: payload.count)
-                        let batchResult: (decoded: Int, consumed: Int)? = bytes.withUnsafeBufferPointer { inBuf in
-                            scratch.withUnsafeMutableBufferPointer { outBuf in
-                                guard let inBase = inBuf.baseAddress, let outBase = outBuf.baseAddress else {
-                                    return nil
-                                }
-                                return unsafe AemiKernels.decodeVarintsUInt32(
-                                    source: inBase + payload.lowerBound,
-                                    count: payload.count,
-                                    into: outBase,
-                                    capacity: outBuf.count
-                                )
-                            }
-                        }
-                        if let batch = batchResult, batch.consumed == payload.count {
-                            values.append(contentsOf: scratch.prefix(batch.decoded))
-                            continue
-                        }
-                    }
-                    try WireReader.withReader(over: bytes, in: payload, depth: depth, limits: limits) {
-                        (run) throws(WireError) in
-                        while !run.isAtEnd { values.append(UInt32(truncatingIfNeeded: try run.readVarint())) }
-                    }
-                default: continue
-            }
-        }
+        try eachVarintEntry(
+            field,
+            single: { values.append($0) },
+            packed: { (payload) throws(WireError) in try appendPackedVarints(payload, to: &values) { $0 } }
+        )
         return values
     }
 }
