@@ -18,7 +18,7 @@ let package = Package(
         .package(path: protobufPath),
         .package(url: "https://github.com/ordo-one/benchmark", from: "1.38.0"),
         // The incumbent. Its generated code (Sources/ComparisonShared/Generated) comes from comparison.proto through its own plugin.
-        .package(url: "https://github.com/apple/swift-protobuf", exact: "1.39.0")
+        .package(url: "https://github.com/apple/swift-protobuf", exact: "1.42.1")
     ],
     targets: [
         // The record generator and both wire models, shared by the benchmarks and the size report.
