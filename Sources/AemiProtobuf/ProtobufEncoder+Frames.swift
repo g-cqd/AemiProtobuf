@@ -1,6 +1,9 @@
 public import AemiProtobufCore
-public import Foundation
-
+#if canImport(FoundationEssentials)
+    public import FoundationEssentials
+#else
+    public import Foundation
+#endif
 extension ProtobufEncoder {
     /// A message in a frame of `format`, its payload compressed when `compression` is given.
     /// - Throws: ``ProtobufEncodingError/unsupported(_:)`` for compression with varint-delimited framing, which has no flag to

@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// Writes one value as the field the encoder stands for: an enum's raw value, or a wrapper type's payload.
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 struct _ProtobufSingleValueEncodingContainer: SingleValueEncodingContainer {
     let encoder: _ProtobufEncoderImpl
     var codingPath: [any CodingKey] { encoder.codingPath }

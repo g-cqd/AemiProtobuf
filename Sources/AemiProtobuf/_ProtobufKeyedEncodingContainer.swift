@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// Writes the fields of one message. A non-optional field holding its default is left out (proto3); an optional field that
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 /// is present is always written, so `0` and `""` survive as set values.
 struct _ProtobufKeyedEncodingContainer<K: CodingKey>: KeyedEncodingContainerProtocol {
     typealias Key = K

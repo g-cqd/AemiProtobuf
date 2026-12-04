@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// The `Decoder` for one value: a whole message (the top level), or the occurrences of one field. A field's keyed container
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 /// reads those occurrences as a nested message, its unkeyed container as a repeated field, its single-value container as a
 /// scalar.
 struct _ProtobufDecoderImpl: Decoder {

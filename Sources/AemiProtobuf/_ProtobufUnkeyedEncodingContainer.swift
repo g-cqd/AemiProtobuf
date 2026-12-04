@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// Writes the elements of one repeated field. Numeric elements join one packed run; strings, bytes and messages are written
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 /// one tagged record each, as proto3 does.
 struct _ProtobufUnkeyedEncodingContainer: UnkeyedEncodingContainer {
     let encoder: _ProtobufEncoderImpl

@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// Reads the elements of one repeated field. A numeric element is either its own varint or fixed-width record, or one value
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 /// of a packed record; a packed record is expanded the first time a numeric element asks for it, so a field written either
 /// way, or both, reads in wire order. An empty length-delimited record is skipped when a number is wanted.
 struct _ProtobufUnkeyedDecodingContainer: UnkeyedDecodingContainer {

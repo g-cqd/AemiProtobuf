@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// Reads one scalar: the last occurrence of the field, or the default when it is absent.
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 struct _ProtobufSingleValueDecodingContainer: SingleValueDecodingContainer {
     let decoder: _ProtobufDecoderImpl
     let entry: _ProtobufFieldEntry?

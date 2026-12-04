@@ -1,7 +1,9 @@
 public import AemiProtobufCore
-public import Foundation
-
-/// Decodes protobuf wire bytes to `Decodable` values; the inverse of ``ProtobufEncoder``, with the same type mapping.
+#if canImport(FoundationEssentials)
+    public import FoundationEssentials
+#else
+    public import Foundation
+#endif
 ///
 /// An absent field decodes to its proto3 default (`decodeIfPresent` gives `nil`); a singular field takes its last
 /// occurrence; a nested message given twice is merged; repeated numbers decode packed, unpacked or mixed; unknown fields are

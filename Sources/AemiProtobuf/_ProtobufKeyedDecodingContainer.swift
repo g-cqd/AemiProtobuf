@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// Reads the fields of one message by number. An absent field is the proto3 default for `decode`, and `nil` for
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 /// `decodeIfPresent`. A singular field takes its last occurrence; a nested message given twice is merged.
 struct _ProtobufKeyedDecodingContainer<K: CodingKey>: KeyedDecodingContainerProtocol {
     typealias Key = K

@@ -1,7 +1,9 @@
 import AemiProtobufCore
-import Foundation
-
-/// The `Encoder` for one value. At the top level (`field == nil`) it can only make a keyed container, because a protobuf
+#if canImport(FoundationEssentials)
+    import FoundationEssentials
+#else
+    import Foundation
+#endif
 /// message is a set of numbered fields. Below the top, `field` is the number the value is written under: a keyed container
 /// opens a nested message, an unkeyed container writes a repeated field, a single-value container writes a scalar.
 ///

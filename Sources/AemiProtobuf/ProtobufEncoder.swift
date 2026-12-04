@@ -1,7 +1,9 @@
 public import AemiProtobufCore
-public import Foundation
-
-/// Encodes `Encodable` values to protobuf wire bytes.
+#if canImport(FoundationEssentials)
+    public import FoundationEssentials
+#else
+    public import Foundation
+#endif
 ///
 /// A type that conforms to ``AemiProtoFastEncodable`` is written by its own code. Any other `Encodable` is written through
 /// its `Codable` containers, which need the type to say what the schema cannot: its `CodingKey`s must have integer values,
