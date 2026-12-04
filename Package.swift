@@ -31,9 +31,9 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/g-cqd/Aemi.git",
-            revision: "1970ae1670d6f314255cbcb11ad9ce7333ae0e2e"
+            revision: "6fedd6afa051a1f3fc4d0f1a5ec95e7ea543fd14"
         ),
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "18284aa504600bc8d15a9bc85375d795748d2469"),
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "c8d5988a5964b046c94bb13260d3bfd5402ba334"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "603.0.0" ..< "605.0.0")
     ],
     targets: [
