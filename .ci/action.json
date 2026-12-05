@@ -21,7 +21,13 @@
       "arcleak",
       "arcleak-obligations",
       "fcheck"
-    ]
+    ],
+    "hygiene": {
+      "adr": true,
+      "noRecursion": true,
+      "sourceStructure": true,
+      "repoHygiene": true
+    }
   },
   "commands": [
     {
@@ -34,19 +40,19 @@
         "nightly",
         "dispatch"
       ],
-      "title": "Verification · TLA+ Models"
+      "title": "Verification \u00b7 TLA+ Models"
     },
     {
       "id": "coverage-floor",
       "run": "AEMIPROTOBUF_COVERAGE_REUSE=1 Scripts/quality.sh coverage",
       "after": "macos-debug",
-      "title": "Coverage · Enforce Floors"
+      "title": "Coverage \u00b7 Enforce Floors"
     },
     {
       "id": "nio",
       "run": "AEMIPROTOBUF_NIO=1 swift test --filter AemiProtobufNIOTests",
       "after": "macos-debug",
-      "title": "Integration · SwiftNIO"
+      "title": "Integration \u00b7 SwiftNIO"
     },
     {
       "id": "docs",
@@ -57,7 +63,7 @@
         "dispatch",
         "tag"
       ],
-      "title": "Documentation · Build & Validate"
+      "title": "Documentation \u00b7 Build & Validate"
     }
   ],
   "scheduledMaxCommitAgeHours": 168
