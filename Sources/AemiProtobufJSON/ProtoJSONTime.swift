@@ -1,3 +1,5 @@
+internal import AemiKernel
+
 /// The text forms of `google.protobuf.Timestamp` (RFC 3339, years 1 to 9999) and `google.protobuf.Duration` (seconds with an
 /// `s`, at most 10,000 years either way). Fractions are written with 0, 3, 6 or 9 digits and read with 1 to 9.
 enum ProtoJSONTime {
@@ -30,7 +32,8 @@ enum ProtoJSONTime {
             (1 ... daysIn(month, year)).contains(day), hour <= 23, minute <= 59, second <= 59
         else { return nil }
         let seconds =
-            Int64(daysFromCivil(year, month, day)) * 86_400 + Int64(hour * 3_600 + minute * 60 + second) - Int64(offset)
+            Int64(CivilCalendar.days(year: year, month: month, day: day)) * 86_400
+            + Int64(hour * 3_600 + minute * 60 + second) - Int64(offset)
         guard (minTimestamp ... maxTimestamp).contains(seconds) else { return nil }
         return (seconds, Int32(nanos))
     }
@@ -42,7 +45,7 @@ enum ProtoJSONTime {
         }
         let days = seconds >= 0 ? seconds / 86_400 : (seconds - 86_399) / 86_400
         let rest = Int(seconds - days * 86_400)
-        let (year, month, day) = civilFromDays(Int(days))
+        let (year, month, day) = CivilCalendar.date(days: Int(days))
         return pad(year, 4) + "-" + pad(month, 2) + "-" + pad(day, 2) + "T" + pad(rest / 3_600, 2) + ":"
             + pad(rest / 60 % 60, 2) + ":" + pad(rest % 60, 2) + fractionText(Int(nanos)) + "Z"
     }
@@ -113,28 +116,5 @@ enum ProtoJSONTime {
             case 4, 6, 9, 11: 30
             default: 31
         }
-    }
-
-    /// Days since 1970-01-01 of a proleptic Gregorian date (Howard Hinnant's `days_from_civil`).
-    private static func daysFromCivil(_ year: Int, _ month: Int, _ day: Int) -> Int {
-        let y = month <= 2 ? year - 1 : year
-        let era = (y >= 0 ? y : y - 399) / 400
-        let yoe = y - era * 400
-        let doy = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1
-        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
-        return era * 146_097 + doe - 719_468
-    }
-
-    /// The date of a day count since 1970-01-01 (Hinnant's `civil_from_days`).
-    private static func civilFromDays(_ count: Int) -> (Int, Int, Int) {
-        let z = count + 719_468
-        let era = (z >= 0 ? z : z - 146_096) / 146_097
-        let doe = z - era * 146_097
-        let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365
-        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100)
-        let mp = (5 * doy + 2) / 153
-        let day = doy - (153 * mp + 2) / 5 + 1
-        let month = mp < 10 ? mp + 3 : mp - 9
-        return (yoe + era * 400 + (month <= 2 ? 1 : 0), month, day)
     }
 }
