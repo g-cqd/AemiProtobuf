@@ -26,7 +26,10 @@ struct NoForceUnwrapTests {
 
     @Test func `the library forces nothing`() {
         var files: [(String, String)] = []
-        var pending = [DocumentationLayout.repositoryRoot.appending(path: "Sources")]
+        var pending = [
+            URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+                .deletingLastPathComponent().appending(path: "Sources")
+        ]
         while let directory = pending.popLast() {
             let entries =
                 (try? FileManager.default.contentsOfDirectory(
