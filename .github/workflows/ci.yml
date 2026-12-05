@@ -23,7 +23,7 @@ env:
 jobs:
   ci:
     name: Checks
-    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@5b1df26b36aab9a99d3e50966106cec0d073c125 # swift-ci 5b1df26
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@6ca9eb21cab910d9017884b5f60af478c5a3807b # swift-ci 6ca9eb2
     permissions:
       contents: read
       actions: write # a save prunes the caches it replaces
@@ -113,14 +113,14 @@ jobs:
         id: toolchain
         run: echo "version=$(cat .swift-version)" >> "$GITHUB_OUTPUT"
       - name: Setup · Install Swift ${{ steps.toolchain.outputs.version }}
-        uses: g-cqd/swift-ci/setup-swift@5b1df26b36aab9a99d3e50966106cec0d073c125 # swift-ci 5b1df26
+        uses: g-cqd/swift-ci/setup-swift@6ca9eb21cab910d9017884b5f60af478c5a3807b # swift-ci 6ca9eb2
         with:
           swift-version: ${{ steps.toolchain.outputs.version }}
       - run: Scripts/quality.sh mutation
 
   scan:
     name: Code Scanning
-    uses: g-cqd/swift-ci/.github/workflows/code-scanning.yml@5b1df26b36aab9a99d3e50966106cec0d073c125 # swift-ci 5b1df26
+    uses: g-cqd/swift-ci/.github/workflows/code-scanning.yml@6ca9eb21cab910d9017884b5f60af478c5a3807b # swift-ci 6ca9eb2
     permissions:
       contents: read
       security-events: write
