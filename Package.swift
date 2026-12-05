@@ -33,7 +33,7 @@ let package = Package(
             url: "https://github.com/g-cqd/Aemi.git",
             revision: "6fedd6afa051a1f3fc4d0f1a5ec95e7ea543fd14"
         ),
-        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "c8d5988a5964b046c94bb13260d3bfd5402ba334"),
+        .package(url: "https://github.com/g-cqd/AemiJSON.git", revision: "5acfd04534fce6244dbd98ad218ec90436f164e7"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "603.0.0" ..< "605.0.0")
     ],
     targets: [
