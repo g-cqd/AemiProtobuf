@@ -28,13 +28,16 @@ public struct ResolvedFeatures: Sendable, Equatable {
         utf8Validation: 2,
         messageEncoding: 1
     )
+    /// Edition 2024 wire/presence/encoding feature defaults (identical to Edition 2023 for the five
+    /// wire-level features; Edition 2024 symbol-visibility and naming-style defaults are compiler-only).
+    public static let edition2024 = edition2023
 
     /// The defaults of `file`'s syntax or edition, then its own features.
     public static func of(_ file: FileDescriptor) -> Self {
         let defaults: Self =
             switch file.resolvedSyntax {
                 case "proto3": .proto3
-                case "editions": .edition2023
+                case "editions": file.edition == 1001 ? .edition2024 : .edition2023
                 default: .proto2
             }
         return defaults.merged(file.features)
