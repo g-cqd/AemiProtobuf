@@ -9,8 +9,6 @@ enum SwiftNaming {
         "open", "precedencegroup", "await", "Type", "Protocol", "some", "any"
     ]
 
-    static let keywords: Set<String> = SwiftSource.keywords.union(extraKeywords)
-
     /// Names the generated code or the macro uses in a message, which a field must not take.
     static let reservedMembers: Set<String> = ["unknownFields", "CodingKeys"]
 
