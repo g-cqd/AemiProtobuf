@@ -45,21 +45,19 @@ jobs:
           restore-keys: spm-conformance-${{ runner.os }}-6.4.1-${{ hashFiles('Package.swift', 'Package.resolved') }}-
       - name: Build dependencies
         id: deps
-        run: |
-          apt-get update -qq && apt-get install -y -qq cmake ninja-build libabsl-dev
-          echo "abseil=$(dpkg-query -W -f='${Version}' libabsl-dev)" >> "$GITHUB_OUTPUT"
+        run: apt-get update -qq && apt-get install -y -qq cmake ninja-build
       - name: Protobuf sources
-        run: git clone --quiet --depth 1 --branch "v$PROTOBUF_VERSION" https://github.com/protocolbuffers/protobuf.git "$RUNNER_TEMP/protobuf"
+        run: git clone --quiet --depth 1 --branch "v$PROTOBUF_VERSION" --recurse-submodules --shallow-submodules https://github.com/protocolbuffers/protobuf.git "$RUNNER_TEMP/protobuf"
       - name: Cache the runner build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/protobuf/build
-          key: protobuf-${{ env.PROTOBUF_VERSION }}-${{ runner.os }}-${{ steps.deps.outputs.abseil }}
+          key: protobuf-${{ env.PROTOBUF_VERSION }}-${{ runner.os }}-module-absl
       - name: Build conformance_test_runner and protoc
         run: |
           cd "$RUNNER_TEMP/protobuf"
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_CONFORMANCE=ON -Dprotobuf_BUILD_TESTS=OFF \
-            -Dprotobuf_ABSL_PROVIDER=package -Dprotobuf_BUILD_LIBUPB=OFF -DCMAKE_CXX_STANDARD=17
+            -Dprotobuf_ABSL_PROVIDER=module -Dprotobuf_BUILD_LIBUPB=OFF -DCMAKE_CXX_STANDARD=17
           ninja -C build conformance_test_runner protoc
       - name: Conformance suite
         run: PROTOBUF_SOURCE="$RUNNER_TEMP/protobuf" PROTOC="$RUNNER_TEMP/protobuf/build/protoc" Scripts/conformance.sh
@@ -115,6 +113,7 @@ jobs:
         uses: g-cqd/swift-ci/setup-swift@06837b8b50d19619115d4ad3bb63515845df5f44 # v0.1.11
         with:
           swift-version: ${{ steps.toolchain.outputs.version }}
+          for-xcode: "true"
       - run: Scripts/quality.sh mutation
 
   scan:
