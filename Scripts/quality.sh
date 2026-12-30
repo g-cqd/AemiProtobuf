@@ -50,7 +50,7 @@ gate_mutation() {
     # The gate: no survivor that the committed baseline does not already accept, and a score floor. The baseline holds mutants
     # that cannot change behaviour (each is explained in docs/adr/0007).
     "$bin" run . --sources-path Sources/AemiProtobufCore --no-cache --operator-tier experimental \
-        --baseline .swift-mutation-testing-baseline.json --max-new-survivors 0 --min-score 90 \
+        --build-timeout 300 --baseline .swift-mutation-testing-baseline.json --max-new-survivors 0 --min-score 90 \
         || fail "mutation gate: a mutant survived that the baseline does not accept, or the score is under 90"
 }
 
